@@ -1,7 +1,3 @@
-I noticed my VPN sometimes stopped responding (403 errors outbound, etc). So I made a 'simple' bash script. This script is tested on DSM 6.0.2-8451 Update 4 in combination with the OpenVPN protocol, but should also work on DSM 6.1+. 
-
-This script works fine with sudo-enabled users (admin by default) from the command line, but will you will need to set the user to 'root' when running as scheduled task (see step 5 of the installation) since sudo requires you to re-enter your password on every run!
-
 First the usual notice: **USE AT YOUR OWN RISK.** Also - especially for the people coming from search engines - please read this  [Synology forum disclaimer](https://forum.synology.com/enu/viewtopic.php?f=31&t=409).
 
 # Script flow (simplified)
