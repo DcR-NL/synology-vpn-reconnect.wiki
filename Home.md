@@ -1,20 +1,23 @@
 First the usual notice: **USE AT YOUR OWN RISK.** Also - especially for the people coming from search engines - please read this  [Synology forum disclaimer](https://forum.synology.com/enu/viewtopic.php?f=31&t=409).
 
 # Script flow (simplified)
-1. Check is tun0 present with hw-address 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
-1. If not present, assume VPN down, reconnect VPN _(END OF SCRIPT)_
-1. If present, assume OK, and continue
-1. Request current remote IP by querying ipinfo.io/ip (the IP of outbound requests, should be my VPN IP)
-1. Request real remote IP by querying the domain that points to my NAS (my domain points to my real remote IP, thanks to my dynamic dns)
-1. Check if both received IPs are valid IPs
-1. If one IP isn't a valid IP format, assume connection/VPN failure, reconnect VPN _(END OF SCRIPT)_
-1. If both IPs parse fine, assume OK, continue script
-1. Compare IPs
-1. If the IPs are the same, assume VPN down, reconnect VPN _(END OF SCRIPT)_
-1. If the IPs are different, assume OK, continue script
-1. Perform http request(s) (URLs declared in the _http_status_check_urls_ array)
-1. If at least one of the http status codes equal to the codes defined in the _http_status_check_accepted_codes_ array, assume VPN is running fine _(END OF SCRIPT)_
-1. If all of the http status codes aren't equal to any of the defined status codes, assume VPN is down, reconnect VPN _(END OF SCRIPT)_
+1. Check if tunnel up (always)
+    1. Is tun0 present with hw-address 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00?
+        1. If not present, assume VPN down, reconnect VPN **_(END OF SCRIPT)_**
+        1. If present, assume OK, and continue
+1. Check IP (if variable _domain_ present)
+    1. Request current remote IP by querying ipinfo.io/ip (the IP of outbound requests, should be my VPN IP)
+    1. Request real remote IP by querying the domain that points to my NAS (my domain points to my real remote IP, thanks to my dynamic dns)
+    1. Check if both received IPs are valid IPs
+        1. If one IP isn't a valid IP format, assume connection/VPN failure, reconnect VPN **_(END OF SCRIPT)_**
+        1. If both IPs parse fine, assume OK, continue script
+    1. Compare IPs
+        1. If the IPs are the same, assume VPN down, reconnect VPN **_(END OF SCRIPT)_**
+        1. If the IPs are different, assume OK, continue script
+1. HTTP status (if variable _http_status_check_urls_ > 0)
+    1. Perform http request(s) (URLs declared in the _http_status_check_urls_ array)
+        1. If at least one of the http status codes equal to the codes defined in the _http_status_check_accepted_codes_ array, assume VPN is running fine **_(END OF SCRIPT)_**
+        1. If all of the http status codes aren't equal to any of the defined status codes, assume VPN is down, reconnect VPN **_(END OF SCRIPT)_**
 
 # Installation
 1. Copy or download the script from this repository (_vpn.sh_).
