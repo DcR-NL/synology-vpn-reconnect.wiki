@@ -47,8 +47,8 @@ First the usual notice: **USE AT YOUR OWN RISK.** Also - especially for the peop
 ### Version 0.9.1:
 * [Improvement] Better handling of resolving current script location for the purpose of logging to a file (introduced in the previous version)
 ### Version 0.9.0:
-* [New] Ability to log output to a file. Enabled by default; file will be purged when size grows past 500KB. Please consider the new variables ([i]log_to_file[/i], [i]log_filename[/i] and [i]log_size_limit_bytes[/i]) when updating
-* [New] Ability to test run the script. When enabled, the script won't really touch the current VPN connection (kill, connect etc). Disabled by default.  New variable: [i]test_run[/i]
+* [New] Ability to log output to a file. Enabled by default; file will be purged when size grows past 500KB. Please consider the new variables (_log_to_file_, _log_filename_ and _log_size_limit_bytes_) when updating
+* [New] Ability to test run the script. When enabled, the script won't really touch the current VPN connection (kill, connect etc). Disabled by default.  New variable: _test_run_
 ### Version 0.8.1:
 * [New] Check if current user is allowed to use temporary privilege elevation (sudo) 
 ### Version 0.8:
@@ -58,8 +58,8 @@ First the usual notice: **USE AT YOUR OWN RISK.** Also - especially for the peop
 * [Improvement] Improved the logging a little bit (WARN and INFO separation)
 * [Improvement] Little code refactoring (hopefully I haven't broken anything this time around :))
 ### Version 0.7:
-* [New] It's now possible to define multiple http status codes to check against. See array [i]http_status_check_accepted_codes[/i]; assumes status 200 if non provided variable missing/empty 
-* [Notice] The variable [i]http_code_check_urls[/i] has been renamed to [i]http_status_check_urls[/i]
+* [New] It's now possible to define multiple http status codes to check against. See array _http_status_check_accepted_codes_; assumes status 200 if non provided variable missing/empty 
+* [Notice] The variable _http_code_check_urls_ has been renamed to _http_status_check_urls_
 ### Version 0.6.1:
 * [Bug] Fixed not reconnecting the VPN when all the URLs return something different than 200
 ### Version 0.6:
