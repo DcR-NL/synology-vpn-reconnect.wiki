@@ -45,7 +45,7 @@ First the usual notice: **USE AT YOUR OWN RISK.** Also - especially for the peop
     * Under Task settings; enter the path to the script (for example /volume1/other/vpn.sh)
 
 # Changelog
-### Version 0.9.2:
+### Version 0.9.2.1:
 * [Notice] Updated header to point to this repository
 ### Version 0.9.2:
 * [Bug] Will prompt for sudo password when running without elevation (instead of first failing to create the log file and not recovering)
