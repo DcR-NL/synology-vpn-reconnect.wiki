@@ -20,7 +20,7 @@ First the usual notice: **USE AT YOUR OWN RISK.** Also - especially for the peop
 1. Copy or download the script from this repository (_vpn.sh_).
 1. Place script on your nas (for example /volume1/other/vpn.sh) and add execution rights to user with sudo rights (admin by default).
 1. Replace these variables inside the script:
-    * _domain_ - OPTIONAL - enter your domain. Or remove this variable if you don't own one.
+    * _domain_ - OPTIONAL - enter your domain. Or leave empty if you don't own one (skip this test).
     * _syn_conf_id_ - VALUE REQUIRED - enter your VPN id. You can find the value here:
         * For OpenVPN, SSH to here: /usr/syno/etc/synovpnclient/openvpn/ovpnclient.conf
         * For L2TP, SSH to here: /usr/syno/etc/synovpnclient/l2tp/l2tpclient.conf (NOT TESTED!)
